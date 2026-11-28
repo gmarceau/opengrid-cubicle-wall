@@ -1,0 +1,199 @@
+# Every generated part of the cubicle openGrid wall. Built by `task` (see Taskfile.yml),
+# which runs the `og` tool in tools/ (Python).
+#
+# [groups.X] gives the defaults of a group of parts:
+#   scad_dir  folder of the .scad files       libs     extra source globs (included libraries)
+#   out       output path without extension   copy     optional second copy (path without extension)
+#   preview   preview PNG (default: out + ".png")
+#   {name} is replaced by the part name.
+# [parts.X]: group, scad (file in scad_dir), desc, params (OpenSCAD -D overrides; strings are
+# quoted for OpenSCAD automatically), optional `extends` = another part to copy everything from.
+#
+# A part is rebuilt when its .scad, a library, its params, or an output file changes or goes missing.
+
+# ======================= Accessories (Generated/) =======================
+# mitufy's openConnect generators (copied into mitufy-generators/, CC-BY-SA 4.0).
+# final/ = what to print (currently identical to raw/).
+[groups.accessories]
+scad_dir = "mitufy-generators"
+libs = ["mitufy-generators/lib/*.scad"]
+out = "Generated/raw/{name}"
+copy = "Generated/final/{name}"
+preview = "Generated/previews/{name}.png"
+
+# ---------- Charging: open ledges + cable hooks (no snug pockets) ----------
+# Devices just stand on a ledge and lean back on the board; a 12 mm lip stops them sliding off.
+# No side edges, so cables come in from the sides. Next to the ledges, a small hook
+# parks each cable end when the device is unplugged.
+#   ledge 1: Pixel 7a in landscape (152 x 73 bare), USB-C pointing sideways
+#   ledge 2: MiFi X PRO (150 x 74 x 18.9) on its short end, USB-C side facing the hook + Anker Nano (104 x 52 x 26)
+[parts.charging_ledge_6x2]
+group = "accessories"
+scad = "openconnect_sturdy_shelf.scad"
+desc = "Open charging ledge 6x2"
+params = { horizontal_grids = 6, depth_grids = 2, shelf_type = "Slim", add_left_edge = false, add_right_edge = false, shelf_front_edge_depth = 12, shelf_front_edge_thickness = 2 }
+
+[parts.cable_hook]
+group = "accessories"
+scad = "openconnect_sturdy_hook.scad"
+desc = "Small J-hook that parks a USB-C cable end"
+params = { hook_vertical_grids = 1, hook_length = 14, hook_width = 20, hook_thickness = 6, hook_shape_type = "Circular", hook_corner_fillet = 6, circular_tip_radius = 5, circular_tip_angle = 75 }
+
+# ---------- Art pens / pencils / markers (vase mode, 0.6 mm line) ----------
+# Tall cups (112 mm back, tilted 15 deg forward) so 15-18 cm pencils stay in.
+[parts.pen_cup_2x4]
+group = "accessories"
+scad = "openconnect_vasemode_container.scad"
+desc = "Pen/pencil cup (vase mode)"
+params = { horizontal_grids = 2, vertical_grids = 4, depth_grids = 2, vase_tilt_angle = 15, vase_surface_texture = "checkers" }
+
+[parts.marker_cup_3x3]
+group = "accessories"
+scad = "openconnect_vasemode_container.scad"
+desc = "Marker/brush cup (vase mode)"
+params = { horizontal_grids = 3, vertical_grids = 3, depth_grids = 2, vase_tilt_angle = 15, vase_surface_texture = "checkers" }
+
+# ---------- ROR lens cleaner: 2 bottles (36 mm) + 1 bay for the rolled-up cloth ----------
+[parts.ror_lens_cleaner_holder]
+group = "accessories"
+scad = "openconnect_general_holder.scad"
+desc = "ROR lens cleaner holder"
+
+[parts.ror_lens_cleaner_holder.params]
+compartment_shape = "Circular"
+compartment_width = 39
+compartment_height = 55
+compartment_column_count = 3
+compartment_row_count = 1
+holder_bottom_thickness = 2
+holder_outer_wall_thickness = 2
+front_opening_width = 16
+front_opening_height = 40
+front_opening_rounding = 4
+
+# ---------- Anker 112W 6-port charger (A2154): 76.8 x 81.6 x 32.9 mm ----------
+# Clamshell, back against the board. Top+bottom cutouts so the ports can face up
+# and the AC cord down (behind the desk), whichever way the charger is turned.
+# Charging cables run from it along the Underware channel to the ledges.
+[parts.anker_charger_clamshell_Left]
+group = "accessories"
+scad = "openconnect_clamshell_holder.scad"
+desc = "Anker charger clamshell, left half"
+
+[parts.anker_charger_clamshell_Left.params]
+item_width = 82.5
+item_height = 82.5
+item_depth = 34
+item_corner_rounding = 6
+generate_holder_part = "Left"
+holder_slot_column_limit = 1
+holder_slot_position = "Back"
+front_opening_left_right_margin = 8
+front_opening_top_bottom_margin = 8
+holder_side_cutout = "None"
+holder_top_bottom_cutout = "Both"
+top_cutout_left_margin = 6
+top_cutout_right_margin = 6
+top_cutout_back_margin = 4
+top_cutout_front_margin = 4
+bottom_cutout_left_margin = 6
+bottom_cutout_right_margin = 6
+bottom_cutout_back_margin = 4
+bottom_cutout_front_margin = 4
+slot_slide_direction = "Up"
+
+[parts.anker_charger_clamshell_Right]
+extends = "anker_charger_clamshell_Left"
+desc = "Anker charger clamshell, right half"
+params = { generate_holder_part = "Right" }
+
+# ---------- ARZOPA Z1RC monitor parking (356 x 240 x 9 mm, 0.8 kg) ----------
+# Two J-cradles under the bottom corners; the monitor leans back against the board.
+[parts.monitor_cradle_x2]
+group = "accessories"
+scad = "openconnect_sturdy_hook.scad"
+desc = "Monitor J-cradle (print 2)"
+params = { hook_vertical_grids = 2, hook_length = 20, hook_width = 28, hook_thickness = 7, hook_shape_type = "Rectangular", rectangular_tip_extra_length = 14, hook_corner_fillet = 4, slot_lock_distribution = "All" }
+
+# ---------- Headphones + BoomPro mic ----------
+[parts.headphone_hook]
+group = "accessories"
+scad = "openconnect_sturdy_hook.scad"
+desc = "Headphone hook"
+params = { hook_vertical_grids = 2, hook_length = 55, hook_width = 40, hook_thickness = 8, hook_shape_type = "Circular", hook_corner_fillet = 20, circular_tip_radius = 12, circular_tip_angle = 60, truss_vertical_grids = 1, slot_lock_distribution = "Top Corners" }
+
+[parts.boompro_hook]
+group = "accessories"
+scad = "openconnect_sturdy_hook.scad"
+desc = "V-Moda BoomPro hook"
+params = { hook_vertical_grids = 1, hook_length = 25, hook_width = 20, hook_thickness = 6, hook_shape_type = "Circular", hook_corner_fillet = 10, circular_tip_radius = 8, circular_tip_angle = 75 }
+
+# ---------- Shelves ----------
+# Clay art (2"x2" pieces): slim ledge, 8 cells wide (224 mm) x 2 deep, low front edge.
+[parts.clay_ledge_8x2]
+group = "accessories"
+scad = "openconnect_sturdy_shelf.scad"
+desc = "Clay ledge 8x2"
+params = { horizontal_grids = 8, depth_grids = 2, shelf_type = "Slim", shelf_front_edge_depth = 4 }
+
+# 4x6 photos (framed or loose): picture ledge with a taller front lip so loose prints can lean back.
+[parts.photo_ledge_8x2]
+group = "accessories"
+scad = "openconnect_sturdy_shelf.scad"
+desc = "Photo ledge 8x2"
+params = { horizontal_grids = 8, depth_grids = 2, shelf_type = "Slim", shelf_front_edge_depth = 10, shelf_front_edge_thickness = 2 }
+
+# Owl eyeglasses holder (80 W x 72 D x 85 H mm, plus the glasses): trussed shelf, 4 wide x 3 deep.
+[parts.owl_shelf_4x3]
+group = "accessories"
+scad = "openconnect_sturdy_shelf.scad"
+desc = "Owl shelf 4x3"
+params = { horizontal_grids = 4, depth_grids = 3, shelf_type = "Standard", shelf_front_edge_depth = 3 }
+
+# ======================= Underware channel (Underware openGrid/) =======================
+# "monokini" clip-on channels. SCADs from https://github.com/openGrid-3D/openGrid-openSCAD
+# (beta/monokini), CC-BY-NC-SA 4.0 (Hands on Katie, BlackjackDuck, Pedro Leite).
+[groups.underware]
+scad_dir = "Underware openGrid"
+out = "Underware openGrid/{name}"
+
+# Main run: bottom row of the board, cols 19-54 = 36 cells = 6 x 6-cell pieces (168 mm, fits any bed).
+# Each piece has 2 cord cutouts (84 mm apart) through both walls: up to the charging hooks /
+# monitor, or down to the desk. The run is open at the right edge, where cables drop to the hub.
+[parts.underware_I_6u_2cutouts]
+group = "underware"
+scad = "monokini_I_channel.scad"
+desc = "Underware I-channel, 6 cells, 2 cord cutouts"
+params = { Channel_Length_Units = 6, Channel_Total_Height = 22, Number_of_Cord_Cutouts = 2, Distance_Between_Cutouts = 84, Cord_Side_Cutouts = "Both Sides", Cord_Cutout_Width = 12 }
+
+# ======================= Cubicle hanger (Cubicle Hanger/) =======================
+# Fit parameters (panel_thickness, panel_clearance, ...) live in cubicle_hanger.scad.
+[groups.hanger]
+scad_dir = "Cubicle Hanger"
+libs = ["Cubicle Hanger/openconnect_lib.scad"]
+out = "Cubicle Hanger/{name}"
+
+[parts.cubicle_hanger_fit_test]
+group = "hanger"
+scad = "cubicle_hanger.scad"
+desc = "Cubicle hanger fit test (8 mm slice of the U)"
+params = { view = "fit_test" }
+
+[parts.cubicle_hanger_print]
+group = "hanger"
+scad = "cubicle_hanger.scad"
+desc = "Cubicle hanger, full part on its side"
+params = { view = "print" }
+
+# ======================= Tile connectors (Connector/) =======================
+# If the test fit is too tight, set scale_pct = 99.5 in connector_plate.scad and run `task connectors`.
+[groups.connectors]
+scad_dir = "Connector"
+libs = ["Connector/opengrid-connector.3mf"]
+out = "Connector/{name}"
+
+[parts.connector_plate_70]
+group = "connectors"
+scad = "connector_plate.scad"
+desc = "Plate of 70 openGrid connectors"
+params = { count = 70 }

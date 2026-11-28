@@ -1,0 +1,33 @@
+[project]
+name = "ogbuild"
+version = "0.1.0"
+description = "Builds the openGrid cubicle wall parts (OpenSCAD -> STL, 3MF, preview PNG)"
+requires-python = ">=3.12"
+dependencies = [
+    "plumbum>=1.9",
+    "pydash>=8",
+]
+
+[project.scripts]
+og = "ogbuild.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8",
+    "pyyaml>=6",
+    "types-pyyaml>=6",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+cache_dir = "/tmp/ogbuild-mypy-cache"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

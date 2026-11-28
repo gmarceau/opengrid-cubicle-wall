@@ -1,0 +1,158 @@
+from __future__ import annotations
+
+import shutil
+import struct
+import zipfile
+from collections.abc import Iterable
+
+import pytest
+from plumbum import local
+from plumbum.path.local import LocalPath
+
+from ogbuild.parts import find_root
+from ogbuild.threemf import Mesh, Tri, Vec
+
+REAL_ROOT = find_root(local.path(__file__).dirname)
+
+needs_openscad = pytest.mark.skipif(shutil.which("openscad") is None, reason="openscad not installed")
+
+
+@pytest.fixture
+def tmp(tmp_path: object) -> LocalPath:
+    return local.path(str(tmp_path))
+
+
+MINI_PARTS = """
+[groups.things]
+scad_dir = "src"
+libs = ["src/lib/*.scad"]
+out = "out/{name}"
+copy = "final/{name}"
+preview = "previews/{name}.png"
+
+[parts.cube]
+group = "things"
+scad = "box.scad"
+desc = "a box"
+params = { size = 4, label = "a \\"quoted\\" name", solid = true }
+
+[parts.cube_big]
+extends = "cube"
+desc = "a bigger box"
+params = { size = 9 }
+"""
+
+BOX_SCAD = """
+include <lib/common.scad>
+size = 1;
+label = "";
+solid = false;
+cube([size, size + extra, size]);
+"""
+
+
+@pytest.fixture
+def mini(tmp: LocalPath) -> LocalPath:
+    """A small project: parts.toml + a .scad with a library + tools/preview.scad."""
+    (tmp / "parts.toml").write(MINI_PARTS, encoding="utf-8")
+    (tmp / "src" / "lib").mkdir()
+    (tmp / "src" / "box.scad").write(BOX_SCAD, encoding="utf-8")
+    (tmp / "src" / "lib" / "common.scad").write("extra = 1;\n", encoding="utf-8")
+    (tmp / "tools").mkdir()
+    (REAL_ROOT / "tools" / "preview.scad").copy(tmp / "tools" / "preview.scad")
+    return tmp
+
+
+def box(lo: Vec, hi: Vec) -> Mesh:
+    """An axis-aligned box mesh (8 vertices, 12 triangles)."""
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    v: list[Vec] = [(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+    t: list[Tri] = [
+        (0, 2, 1), (1, 2, 3), (4, 5, 6), (5, 7, 6), (0, 1, 4), (1, 5, 4),
+        (2, 6, 3), (3, 6, 7), (0, 4, 2), (2, 4, 6), (1, 3, 5), (3, 7, 5),
+    ]
+    return Mesh(v, t)
+
+
+def mesh_xml(mesh: Mesh, object_id: str = "1", paint: bool = False) -> str:
+    verts = "".join(f'<vertex x="{x}" y="{y}" z="{z}"/>' for x, y, z in mesh.vertices)
+    extra = ' paint_supports="4"' if paint else ""
+    tris = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"{extra}/>' for a, b, c in mesh.triangles)
+    return (
+        f'  <object id="{object_id}" type="model">\n   <mesh>\n    <vertices>{verts}</vertices>\n'
+        f"    <triangles>{tris}</triangles>\n   </mesh>\n  </object>\n"
+    )
+
+
+MODEL_HEAD = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" '
+    'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+    'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p">\n <resources>\n'
+)
+RELS = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    '<Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>'
+    "</Relationships>"
+)
+PROJECT_SETTINGS = '{"layer_height": "0.2", "wall_loops": "5"}'
+
+
+def write_zip(path: LocalPath, entries: dict[str, str | bytes]) -> None:
+    with zipfile.ZipFile(str(path), "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in entries.items():
+            z.writestr(name, data)
+
+
+def plain_3mf(path: LocalPath, mesh: Mesh) -> None:
+    """Like OpenSCAD's output: one mesh object in the root model, no settings."""
+    model = MODEL_HEAD + mesh_xml(mesh) + ' </resources>\n <build><item objectid="1"/></build>\n</model>\n'
+    write_zip(path, {"_rels/.rels": RELS, "3D/3dmodel.model": model})
+
+
+def creality_project(
+    path: LocalPath,
+    objects: Iterable[tuple[Mesh, str]],
+    source_offset: Vec = (0.0, 0.0, 0.0),
+    paint: bool = False,
+    source_file: str | None = None,
+) -> None:
+    """Like a Creality Print / Orca project: each mesh (already centred) in 3D/Objects/, placed by
+    a component in the root model and a build item with `transform`, plus settings files."""
+    meshes = list(objects)
+    resources, items, object_files = "", "", {}
+    for i, (mesh, transform) in enumerate(meshes, start=1):
+        parent = 100 + i
+        resources += (
+            f'  <object id="{parent}" type="model"><components><component p:path="/3D/Objects/object_{i}.model" '
+            f'objectid="{i}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/></components></object>\n'
+        )
+        items += f'<item objectid="{parent}" transform="{transform}" printable="1"/>'
+        object_files[f"3D/Objects/object_{i}.model"] = (
+            MODEL_HEAD + mesh_xml(mesh, str(i), paint) + " </resources>\n <build/>\n</model>\n"
+        )
+    root = MODEL_HEAD + resources + f" </resources>\n <build>{items}</build>\n</model>\n"
+    ox, oy, oz = source_offset
+    source = f'<metadata key="source_file" value="{source_file}"/>' if source_file is not None else ""
+    settings = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<config><object id="101"><part id="1">'
+        f'{source}<metadata key="source_offset_x" value="{ox}"/><metadata key="source_offset_y" value="{oy}"/>'
+        f'<metadata key="source_offset_z" value="{oz}"/></part></object></config>'
+    )
+    write_zip(
+        path,
+        {
+            "_rels/.rels": RELS,
+            "3D/3dmodel.model": root,
+            **object_files,
+            "Metadata/project_settings.config": PROJECT_SETTINGS,
+            "Metadata/model_settings.config": settings,
+            "Metadata/plate_1.png": b"\x89PNG fake thumbnail",
+        },
+    )
+
+
+def binary_stl(path: LocalPath, mesh: Mesh) -> None:
+    data = bytearray(b"\0" * 80) + struct.pack("<I", len(mesh.triangles))
+    for a, b, c in mesh.triangles:
+        data += struct.pack("<12fH", 0, 0, 0, *mesh.vertices[a], *mesh.vertices[b], *mesh.vertices[c], 0)
+    path.write(bytes(data), mode="wb")

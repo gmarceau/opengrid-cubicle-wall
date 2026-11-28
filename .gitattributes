@@ -1,0 +1,4 @@
+# Meshes are data: no line diffs or merges, even for ASCII STL.
+*.stl binary
+*.3mf binary
+*.png binary

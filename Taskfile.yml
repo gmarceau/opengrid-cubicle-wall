@@ -1,0 +1,133 @@
+# Coordinates the rebuilds of the cubicle openGrid wall parts (go-task: /opt/homebrew/bin/task).
+#   task                      rebuild whatever is out of date (all parts, in parallel)
+#   task --list               show the groups and the individual parts
+#   task cable_hook           rebuild one part (task cable_hook -- -f to force it)
+#   task previews             re-render every preview PNG
+#   task scrub                cut local source paths in 3MFs down to file names (before committing)
+#   task check                run the build tool's tests and type checks
+# The parts, their OpenSCAD sources and parameters are in parts.toml. The work is done by the
+# `og` tool (Python, tools/); it decides what is out of date. Needs OpenSCAD 2026+ and BOSL2.
+version: '3'
+
+vars:
+  OG: uv run --quiet --project tools og
+
+tasks:
+  default:
+    desc: Rebuild everything that is out of date
+    deps: [accessories, underware, hanger, connectors]
+
+  accessories:
+    desc: All accessories -> Generated/final/
+    deps:
+      - charging_ledge_6x2
+      - cable_hook
+      - pen_cup_2x4
+      - marker_cup_3x3
+      - ror_lens_cleaner_holder
+      - anker_charger_clamshell_Left
+      - anker_charger_clamshell_Right
+      - monitor_cradle_x2
+      - headphone_hook
+      - boompro_hook
+      - clay_ledge_8x2
+      - photo_ledge_8x2
+      - owl_shelf_4x3
+
+  underware:
+    desc: Underware channel -> Underware openGrid/
+    deps: [underware_I_6u_2cutouts]
+
+  hanger:
+    desc: Cubicle hanger, fit test + print -> Cubicle Hanger/
+    deps: [cubicle_hanger_fit_test, cubicle_hanger_print]
+
+  connectors:
+    desc: Connector plate -> Connector/
+    deps: [connector_plate_70]
+
+  previews:
+    desc: Re-render every preview PNG from the current STLs
+    cmds: ['{{.OG}} previews']
+
+  list:
+    desc: List the parts from parts.toml
+    cmds: ['{{.OG}} list']
+
+  swap-mesh:
+    desc: 'Put a new mesh into a slicer project, keeping its settings: task swap-mesh -- NEW.stl PROJECT.3mf'
+    cmds: ['{{.OG}} swap-mesh {{.CLI_ARGS}}']
+
+  scrub:
+    desc: 'Cut local source paths in 3MFs down to file names (all 3MFs, or: task scrub -- FILE.3mf)'
+    cmds: ['{{.OG}} scrub {{.CLI_ARGS}}']
+
+  check:
+    desc: Run the build tool's tests and type checks
+    deps: [test, typecheck]
+
+  test:
+    dir: tools
+    cmds: [uv run pytest]
+
+  typecheck:
+    dir: tools
+    cmds: [uv run mypy]
+
+  # One task per part of parts.toml; the task name is the part name.
+  build:
+    internal: true
+    label: 'build:{{.PART}}'
+    cmds: ['{{.OG}} build {{.PART}} {{.CLI_ARGS}}']
+
+  charging_ledge_6x2: &part
+    desc: Open charging ledge 6x2
+    cmds: [{task: build, vars: {PART: '{{.TASK}}'}}]
+  cable_hook:
+    <<: *part
+    desc: Small J-hook that parks a USB-C cable end
+  pen_cup_2x4:
+    <<: *part
+    desc: Pen/pencil cup (vase mode)
+  marker_cup_3x3:
+    <<: *part
+    desc: Marker/brush cup (vase mode)
+  ror_lens_cleaner_holder:
+    <<: *part
+    desc: ROR lens cleaner holder
+  anker_charger_clamshell_Left:
+    <<: *part
+    desc: Anker charger clamshell, left half
+  anker_charger_clamshell_Right:
+    <<: *part
+    desc: Anker charger clamshell, right half
+  monitor_cradle_x2:
+    <<: *part
+    desc: Monitor J-cradle (print 2)
+  headphone_hook:
+    <<: *part
+    desc: Headphone hook
+  boompro_hook:
+    <<: *part
+    desc: V-Moda BoomPro hook
+  clay_ledge_8x2:
+    <<: *part
+    desc: Clay ledge 8x2
+  photo_ledge_8x2:
+    <<: *part
+    desc: Photo ledge 8x2
+  owl_shelf_4x3:
+    <<: *part
+    desc: Owl shelf 4x3
+  underware_I_6u_2cutouts:
+    <<: *part
+    desc: Underware I-channel, 6 cells, 2 cord cutouts
+  cubicle_hanger_fit_test:
+    <<: *part
+    desc: Cubicle hanger fit test (8 mm slice of the U)
+  cubicle_hanger_print:
+    <<: *part
+    desc: Cubicle hanger, full part on its side
+  connector_plate_70:
+    <<: *part
+    desc: Plate of 70 openGrid connectors
