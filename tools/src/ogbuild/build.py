@@ -6,11 +6,11 @@ import hashlib
 import json
 from enum import Enum
 
+from lib3mf_slicer_settings import put_3mf
 from plumbum import local
 from plumbum.path.local import LocalPath
 
 from .parts import Part, read_bytes, read_text, scad_value
-from .threemf import put_3mf
 
 OPENSCAD = "openscad"
 # Bump to force every part to rebuild once (e.g. after changing how parts are exported).

@@ -3,13 +3,14 @@ from __future__ import annotations
 import os
 import zipfile
 
+from lib3mf_slicer_settings import is_slicer_project, read_mesh
+from lib3mf_slicer_settings.testing import box, creality_project
 from plumbum.path.local import LocalPath
 
 from ogbuild.build import State, build, fingerprint, state, write_stamp
 from ogbuild.parts import load_parts
-from ogbuild.threemf import is_slicer_project, read_mesh
 
-from .conftest import box, creality_project, needs_openscad
+from .conftest import needs_openscad
 
 
 def test_fingerprint_follows_content_not_timestamps(mini: LocalPath) -> None:

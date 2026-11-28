@@ -4,9 +4,13 @@ version = "0.1.0"
 description = "Builds the openGrid cubicle wall parts (OpenSCAD -> STL, 3MF, preview PNG)"
 requires-python = ">=3.12"
 dependencies = [
+    "lib3mf-slicer-settings",
     "plumbum>=1.9",
     "pydash>=8",
 ]
+
+[tool.uv.sources]
+lib3mf-slicer-settings = { git = "https://github.com/gmarceau/lib3mf-slicer-settings", branch = "main" }
 
 [project.scripts]
 og = "ogbuild.cli:main"

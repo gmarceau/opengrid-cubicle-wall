@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import sys
 
+from lib3mf_slicer_settings import ThreeMFError, private_paths, read_mesh, scrub_paths, swap_mesh
 from plumbum import cli, local
 from plumbum.commands.processes import ProcessExecutionError
 
 from .build import build, render_preview
 from .parts import PartsError, find_root, load_parts
-from .threemf import ThreeMFError, private_paths, read_mesh, scrub_paths, swap_mesh
 
 SKIPPED_DIRS = {".git", ".task", ".venv", "external", "node_modules"}
 

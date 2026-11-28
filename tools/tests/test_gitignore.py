@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import pytest
+from lib3mf_slicer_settings import is_slicer_project
 from plumbum import local
 from plumbum.path.local import LocalPath
 
 from ogbuild.parts import load_parts
-from ogbuild.threemf import is_slicer_project
 
 from .conftest import REAL_ROOT
 

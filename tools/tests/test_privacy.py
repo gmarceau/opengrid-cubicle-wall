@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import pytest
+from lib3mf_slicer_settings import private_paths
 from plumbum import local
-
-from ogbuild.threemf import private_paths
 
 from .conftest import REAL_ROOT
 

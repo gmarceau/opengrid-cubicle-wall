@@ -89,6 +89,15 @@ wheels = [
 ]
 
 [[package]]
+name = "lib3mf-slicer-settings"
+version = "0.1.0"
+source = { git = "https://github.com/gmarceau/lib3mf-slicer-settings?branch=main#0d9c0d47f61ec194f0f8a00ec2caa7e08d4f8dbe" }
+dependencies = [
+    { name = "plumbum" },
+    { name = "pydash" },
+]
+
+[[package]]
 name = "librt"
 version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
@@ -260,6 +269,7 @@ name = "ogbuild"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "lib3mf-slicer-settings" },
     { name = "plumbum" },
     { name = "pydash" },
 ]
@@ -274,6 +284,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "lib3mf-slicer-settings", git = "https://github.com/gmarceau/lib3mf-slicer-settings?branch=main" },
     { name = "plumbum", specifier = ">=1.9" },
     { name = "pydash", specifier = ">=8" },
 ]
