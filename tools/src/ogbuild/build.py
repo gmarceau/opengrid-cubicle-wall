@@ -70,16 +70,27 @@ def export_meshes(part: Part) -> list[str]:
     local[OPENSCAD][
         "--backend=manifold", "-q", "-o", part.stl, "-o", new_3mf, *part.defines(), part.scad
     ].run_fg()
-    done = [f"wrote {part.rel(part.stl)}", put_3mf(new_3mf, part.threemf, part.rel(part.threemf))]
+    done = [f"wrote {part.rel(part.stl)}", install_3mf(part, new_3mf, part.threemf)]
     if part.copy is not None and part.copy_stl is not None and part.copy_threemf is not None:
         part.copy.dirname.mkdir()
         part.stl.copy(part.copy_stl, override=True)
         done += [
             f"wrote {part.rel(part.copy_stl)}",
-            put_3mf(new_3mf, part.copy_threemf, part.rel(part.copy_threemf)),
+            install_3mf(part, new_3mf, part.copy_threemf),
         ]
     new_3mf.delete()
     return done
+
+
+def install_3mf(part: Part, new_3mf: LocalPath, dst: LocalPath) -> str:
+    """Puts the freshly generated 3MF at dst, worded for the done list: a fresh copy is simply
+    written; a slicer project keeps its settings (its mesh swapped in place)."""
+    report = put_3mf(new_3mf, dst)
+    rel = part.rel(dst)
+    if report is None:
+        return f"wrote {rel}"
+    note = " (per-triangle painting was dropped)" if report.dropped_paint else ""
+    return f"updated the mesh inside slicer project {rel}, settings kept{note}"
 
 
 def render_preview(root: LocalPath, stl: LocalPath, png: LocalPath) -> str:

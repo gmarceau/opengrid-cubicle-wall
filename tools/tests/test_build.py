@@ -80,7 +80,7 @@ def test_build_updates_mesh_inside_slicer_project(mini: LocalPath) -> None:
 
     done = build(part)
 
-    assert any("settings kept" in d for d in done)
+    assert "updated the mesh inside slicer project final/cube.3mf, settings kept" in done
     assert is_slicer_project(part.copy_threemf)
     with zipfile.ZipFile(str(part.copy_threemf)) as z:
         assert z.read("Metadata/project_settings.config") == b'{"layer_height": "0.2", "wall_loops": "5"}'
