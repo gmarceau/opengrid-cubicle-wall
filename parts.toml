@@ -30,7 +30,7 @@ preview = "Generated/previews/{name}.png"
 # No side edges, so cables come in from the sides. Next to the ledges, a small hook
 # parks each cable end when the device is unplugged.
 #   ledge 1: Pixel 7a in landscape (152 x 73 bare), USB-C pointing sideways
-#   ledge 2: MiFi X PRO (150 x 74 x 18.9) on its short end, USB-C side facing the hook + Anker Nano (104 x 52 x 26)
+#   ledge 2: free for now (the MiFi and the Nano moved to battery_hotspot_holder below)
 [parts.charging_ledge_6x2]
 group = "accessories"
 scad = "openconnect_sturdy_shelf.scad"
@@ -75,18 +75,46 @@ front_opening_width = 16
 front_opening_height = 40
 front_opening_rounding = 4
 
+# ---------- Battery pack + hotspot: one open-top holder, left end of the bottom row ----------
+# Both stand on end side by side and lift straight out, so they can be taken along.
+#   Anker Nano battery (105 x 53 x 25), on its 53 x 25 end, at the left. Its port is near
+#     the top of its left 105 x 25 face, so it clears the rim.
+#   MiFi X PRO hotspot (150 x 74 x 18.9), on its short end, to the right. Stand it on the
+#     end that puts its USB-C (on a long side) up above the rim, facing right.
+# Inside: 53 + 74 + 4 play = 131 wide, 25 + 3 = 28 deep. A 45 mm rim holds them upright
+# and leaves both ports free. The front opening lets you see and grab them.
+[parts.battery_hotspot_holder]
+group = "accessories"
+scad = "openconnect_general_holder.scad"
+desc = "Battery pack + hotspot holder (open top)"
+
+[parts.battery_hotspot_holder.params]
+compartment_shape = "Rectangular"
+compartment_width = 131
+compartment_depth = 28
+compartment_height = 45
+compartment_column_count = 1
+compartment_row_count = 1
+compartment_corner_rounding = 3
+holder_bottom_thickness = 2
+holder_outer_wall_thickness = 2
+front_opening_width = 60
+front_opening_height = 30
+front_opening_rounding = 4
+
 # ---------- Anker 112W 6-port charger (A2154): 76.8 x 81.6 x 32.9 mm ----------
-# Clamshell, back against the board. Top+bottom cutouts so the ports can face up
-# and the AC cord down (behind the desk), whichever way the charger is turned.
-# Charging cables run from it along the Underware channel to the ledges.
+# Clamshell, back (the 76.8 x 81.6 face) against the board. The ports are on a 76.8 x 32.9
+# face, so that face is the top or the bottom: 76.8 wide, 81.6 tall (+1.7 / +1.9 mm play).
+# Top+bottom cutouts so the ports can face up and the AC cord down (behind the desk),
+# or the other way round. Charging cables run from it along the Underware channel.
 [parts.anker_charger_clamshell_Left]
 group = "accessories"
 scad = "openconnect_clamshell_holder.scad"
 desc = "Anker charger clamshell, left half"
 
 [parts.anker_charger_clamshell_Left.params]
-item_width = 82.5
-item_height = 82.5
+item_width = 78.5
+item_height = 83.5
 item_depth = 34
 item_corner_rounding = 6
 generate_holder_part = "Left"
@@ -96,12 +124,12 @@ front_opening_left_right_margin = 8
 front_opening_top_bottom_margin = 8
 holder_side_cutout = "None"
 holder_top_bottom_cutout = "Both"
-top_cutout_left_margin = 6
-top_cutout_right_margin = 6
+top_cutout_left_margin = 4
+top_cutout_right_margin = 4
 top_cutout_back_margin = 4
 top_cutout_front_margin = 4
-bottom_cutout_left_margin = 6
-bottom_cutout_right_margin = 6
+bottom_cutout_left_margin = 4
+bottom_cutout_right_margin = 4
 bottom_cutout_back_margin = 4
 bottom_cutout_front_margin = 4
 slot_slide_direction = "Up"
@@ -161,9 +189,10 @@ params = { horizontal_grids = 4, depth_grids = 3, shelf_type = "Standard", shelf
 scad_dir = "Underware openGrid"
 out = "Underware openGrid/{name}"
 
-# Main run: bottom row of the board, cols 19-54 = 36 cells = 6 x 6-cell pieces (168 mm, fits any bed).
-# Each piece has 2 cord cutouts (84 mm apart) through both walls: up to the charging hooks /
-# monitor, or down to the desk. The run is open at the right edge, where cables drop to the hub.
+# Main run: bottom row of the board, cols 1-54 = 54 cells = 9 x 6-cell pieces (168 mm, fits any bed).
+# Each piece has 2 cord cutouts (84 mm apart) through both walls: up to the battery/hotspot
+# holder, the charging hooks, the monitor, or down to the desk. The run is open at the right
+# edge, where cables drop to the hub.
 [parts.underware_I_6u_2cutouts]
 group = "underware"
 scad = "monokini_I_channel.scad"

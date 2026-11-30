@@ -27,6 +27,7 @@ tasks:
       - pen_cup_2x4
       - marker_cup_3x3
       - ror_lens_cleaner_holder
+      - battery_hotspot_holder
       - anker_charger_clamshell_Left
       - anker_charger_clamshell_Right
       - monitor_cradle_x2
@@ -105,6 +106,9 @@ tasks:
   ror_lens_cleaner_holder:
     <<: *part
     desc: ROR lens cleaner holder
+  battery_hotspot_holder:
+    <<: *part
+    desc: Battery pack + hotspot holder (open top)
   anker_charger_clamshell_Left:
     <<: *part
     desc: Anker charger clamshell, left half

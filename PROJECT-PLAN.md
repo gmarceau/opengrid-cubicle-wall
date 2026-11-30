@@ -31,10 +31,10 @@ The USB hub sits on the desk to the right of the monitor, so the cable-heavy ite
       | clay ledge 8×2      | shelf 4×3 | 8×2     | BoomPro  | holder   |
       +----------+----------+----------+----------+----------+----------+
  BOT  |   B1     |   B2     |   B3     |   B4     |   B5     |   B6     |  rows 10-18
-      | pen cups | marker   | Anker    | charging ledges   | ARZOPA monitor  |
-      | 2×4 ×3   | cup 3×3  | 112 W    |  Pixel  ¦h¦ MiFi Nano ¦h¦ parking:  |
-      |          |          | charger  | cols 28-33  35-40     | cols 42-54|
-      |          |====== Underware channel, row 18, cols 19-54, open at the right end ======|
+      | Nano+MiFi| pen cups,| Anker    | charging ledges   | ARZOPA monitor  |
+      | holder   | marker   | 112 W    |  Pixel  ¦h¦ (free)    ¦h¦ parking:  |
+      | cols 1-5 | cup 3×3  | charger  | cols 28-33  35-40     | cols 42-54|
+      |=============== Underware channel, row 18, cols 1-54, open at the right end ===============|
       +----------+----------+----------+----------+----------+----------+
  [H] = cubicle hanger. Each covers 2 cells × rows 1-2, e.g. cols 4-5, 18-19, 36-37, 50-51
  ¦h¦ = cable hook (cols 34 and 41)
@@ -44,7 +44,7 @@ The USB hub sits on the desk to the right of the monitor, so the cable-heavy ite
 - Vertical spacing: the owl needs ~4 free rows above its shelf (85 mm + glasses). Portrait 4×6 prints lean ~150 mm tall, so one ledge per tile. Landscape prints (~100 mm) allow two stacked ledges per tile.
 - Charging cluster: no snug pockets. Two open 6×2 ledges sit side by side at about row 16. They have a 12 mm front lip and **no side walls**. Each device just stands on a ledge and leans back on the board.
   - Ledge 1: Pixel 7a in landscape, USB-C pointing right.
-  - Ledge 2: MiFi on its short end, with the USB-C long side facing left (display turned 90°), plus the Nano.
+  - Ledge 2: free for now, kept for a later device. The MiFi and the Nano battery moved to one open-top holder at the left end of the bottom row (cols 1-5), so they lift straight out to take along. The pen cups and the marker cup shift right to make room (cols 6-18).
   - A small cable hook sits beside each ledge (cols 34 and 41). It parks the cable end when a device is unplugged.
   - The cables come from the 112 W charger (B3) along the Underware channel. They leave through its cord cutouts and go up to the hooks.
   - The charger's AC cord goes down behind the desk.
@@ -79,7 +79,8 @@ Every part mounts with openConnect: put a snap in the board where each slot will
 | [cable_hook.3mf](<Generated/final/cable_hook.3mf>) | Small J-hook beside each ledge, parks the USB-C cable end | 20 wide, 14 reach | **2** (+1 spare) |
 | [pen_cup_2x4.3mf](<Generated/final/pen_cup_2x4.3mf>) | Art pens / pencils: 56 × 56 × 112 mm, tilted 15°. **Vase mode**, 0.6 mm line | | 3 |
 | [marker_cup_3x3.3mf](<Generated/final/marker_cup_3x3.3mf>) | Markers / brushes: 84 × 56 × 84 mm, tilted 15°. **Vase mode** | | 1 |
-| [anker_charger_clamshell_Left.3mf](<Generated/final/anker_charger_clamshell_Left.3mf>) / [Right.3mf](<Generated/final/anker_charger_clamshell_Right.3mf>) | Anker 112 W 6-port charger (A2154) on the board. Top + bottom cutouts for ports/cord | 76.8 × 81.6 × 32.9 → 82.5 × 82.5 × 34 (fits either way round) | 1 pair |
+| [battery_hotspot_holder.3mf](<Generated/final/battery_hotspot_holder.3mf>) | Open-top holder: Anker Nano battery (105 × 53 × 25, port on its left face, near the top) at the left, MiFi X PRO (150 × 74 × 18.9) at the right, both standing on end. Ports clear the 45 mm rim | 131 × 28 × 45 inside | 1 |
+| [anker_charger_clamshell_Left.3mf](<Generated/final/anker_charger_clamshell_Left.3mf>) / [Right.3mf](<Generated/final/anker_charger_clamshell_Right.3mf>) | Anker 112 W 6-port charger (A2154) on the board. Its ports are on a 77 mm face, which is the top or bottom. Top + bottom cutouts for ports/cord | 76.8 × 81.6 × 32.9 → 78.5 wide × 83.5 tall × 34 inside | 1 pair |
 | [ror_lens_cleaner_holder.3mf](<Generated/final/ror_lens_cleaner_holder.3mf>) | 2 × ROR 2 oz (Ø 36) + 1 bay for the rolled-up cloth | 3 round bays Ø 39 × 55 deep | 1 |
 | [monitor_cradle_x2.3mf](<Generated/final/monitor_cradle_x2.3mf>) | ARZOPA Z1RC parking: J-cradles under the 2 bottom corners, ~13 mm gap, the monitor leans back on the board | 356 × 240 × 9 mm, 0.8 kg | **2** |
 | [headphone_hook.3mf](<Generated/final/headphone_hook.3mf>) | Headphones: 40 mm wide saddle, 55 mm reach, trussed | | 1 |
@@ -90,7 +91,7 @@ Every part mounts with openConnect: put a snap in the board where each slot will
 
 ## Cable channel ([Underware openGrid/](<Underware openGrid/>))
 These are Underware for openGrid "monokini" clip-on channels. The SCADs come from [github.com/openGrid-3D/openGrid-openSCAD](https://github.com/openGrid-3D/openGrid-openSCAD) (`beta/monokini`, CC-BY-NC-SA). The L/T/S/X pieces are also there if needed later.
-- [underware_I_6u_2cutouts.3mf](<Underware openGrid/underware_I_6u_2cutouts.3mf>): a straight channel, 168 mm (6 cells) × 26 × 22 mm. It has 2 cord cutouts through both walls. **Print 6** to cover cols 19-54.
+- [underware_I_6u_2cutouts.3mf](<Underware openGrid/underware_I_6u_2cutouts.3mf>): a straight channel, 168 mm (6 cells) × 26 × 22 mm. It has 2 cord cutouts through both walls. **Print 9** to cover cols 1-54 (the left end feeds the battery/hotspot holder).
 - It clips straight onto the grid bars and is printed as generated. Rebuild with `task underware`.
 - Where to get the official openGrid kit (instead of the Multiboard "Underware – Ultimate Cable Management" kit, which has a 25 mm pitch and doesn't fit):
   - [Underware for openGrid](https://www.printables.com/model/1214427-underware-for-opengrid-manage-your-cables-lite-ly) (Printables, David D): the main openGrid port. The channels snap straight onto the board. Downloaded to [Underware for openGrid - kit/](<Underware for openGrid - kit/>): `Channels/` (1x-8x), `Open Channels/`, `Channel variations/` (L/T/X/Y/S/Z, end caps), `Channel bridges/`, `Hooks/`, `Snaps/`, `Compatibility/`.
@@ -99,6 +100,11 @@ These are Underware for openGrid "monokini" clip-on channels. The SCADs come fro
 
 ## Tile connectors ([Connector/](<Connector/>))
 - [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>): 70 connectors on a 90 × 98 mm plate. **Print 2** (128 needed + spares).
+- **Seam braces.** The bottom row hangs from the top row. openGrid says the edge connectors are mainly for alignment, and each one is held by only a ~0.15 mm lip at its pocket mouth. A seam brace is a plate of snaps across the seam: its top snaps go in the bottom cells of a top tile, its bottom snaps in the top cells of the tile below, so the snaps carry the bottom row. A Full board takes snaps from either face, so a brace can go on the back (hidden) or on the front (in free cells). (og-8pi)
+  - Brace: Dark Dickens' "openGrid - Adhesive Wall Mount" ([MakerWorld 1376708](https://makerworld.com/en/models/1376708-opengrid-adhesive-wall-mount)), used without the tape. Files in [Dark Dickens double snap/](<Connector/Dark Dickens double snap/>):
+    - [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>): **the one to use.** 2×2 snaps on a 53.6 mm square plate (8.4 mm overall: the 6.8 mm snaps + a 1.6 mm plate). Placed where 4 tiles meet, it braces the row seam and the column seam at once.
+    - [opengrid-adhesive-wall-mount-double.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-double.3mf>): 1×2, kept as a spare option.
+  - Where: one at each of the 5 points where 4 tiles meet on the row seam (cols 9/10, 18/19, 27/28, 36/37, 45/46), plus one in the middle of each bottom tile's top edge if the test shows it's needed.
 - [connector-insert-tool.3mf](<Connector/connector-insert-tool.3mf>): print 1 as is.
 - If the test fit is too tight: set `scale_pct = 99.5` in [connector_plate.scad](<Connector/connector_plate.scad>), then run `task connectors`.
 
@@ -127,6 +133,7 @@ Links open the file (STL/3MF in the slicer via `open`).
 - [ ] Print 1 × [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (70 connectors)
 - [ ] Test-fit by joining 2 tiles. If too tight, set `scale_pct = 99.5` in [connector_plate.scad](<Connector/connector_plate.scad>) and run `task connectors`.
 - [ ] Print the 2nd [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (total 140; 128 needed)
+- [ ] Seam braces: print 1 × [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>). On 2 tiles joined top-to-bottom, put it across the seam on the back, then hang ~5 kg from the bottom tile overnight (og-8pi). If it holds, print the rest (5 for the tile corners, + up to 6 mid-edge).
 
 ### 3. Hangers
 - [ ] Print 16 × [openconnect_snap_symmetric_standard.3mf](<openconnect-opengrids-own-connector-system-model_files/Snaps for openGrid Standard STL/openconnect_snap_symmetric_standard.3mf>)
@@ -142,10 +149,11 @@ Links open the file (STL/3MF in the slicer via `open`).
 - [ ] Print [openconnect_directional_standard_snap_folded.3mf](<openconnect-opengrids-own-connector-system-model_files/Snaps for openGrid Standard STL/openconnect_directional_standard_snap_folded.3mf>): at least one per top-row slot of each accessory (roughly 40-60). Print in batches as needed.
 
 ### 6. Charging + cables
+- [ ] Print 1 × [battery_hotspot_holder.3mf](<Generated/final/battery_hotspot_holder.3mf>)
 - [ ] Print [anker_charger_clamshell_Left.3mf](<Generated/final/anker_charger_clamshell_Left.3mf>) + [anker_charger_clamshell_Right.3mf](<Generated/final/anker_charger_clamshell_Right.3mf>) (1 pair)
 - [ ] Print 2 × [charging_ledge_6x2.3mf](<Generated/final/charging_ledge_6x2.3mf>)
 - [ ] Print 3 × [cable_hook.3mf](<Generated/final/cable_hook.3mf>) (2 + 1 spare)
-- [ ] Print 6 × [underware_I_6u_2cutouts.3mf](<Underware openGrid/underware_I_6u_2cutouts.3mf>)
+- [ ] Print 9 × [underware_I_6u_2cutouts.3mf](<Underware openGrid/underware_I_6u_2cutouts.3mf>)
 - [ ] Mount everything, then run the cables (charger → channel → hooks; hub → channel right end → monitor)
 
 ### 7. Monitor, lens cleaner, headset
@@ -165,4 +173,5 @@ Links open the file (STL/3MF in the slicer via `open`).
 ## Open questions / check after the first prints
 - [x] MiFi: its USB-C is on a long side, so it stands on its short end with the display sideways. That's fine (the display doesn't matter).
 - [ ] The cable hook's 14 mm reach is sized for 1-2 USB-C cables. If it's too small, increase `hook_length` under `[parts.cable_hook]` in [parts.toml](<parts.toml>) and run `task`.
-- [ ] Anker charger: are the ports on the 77 mm or the 82 mm face? The clamshell takes it either way.
+- [x] Anker charger: the ports are on the 77 mm face. The clamshell is now sized to it (77 wide, ports up or down).
+- [ ] Seam braces: does the 2×2 hold on the back, and are the 5 corner braces enough, or add the mid-edge ones? (og-8pi)
