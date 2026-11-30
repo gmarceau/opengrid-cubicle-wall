@@ -77,6 +77,8 @@ Every part mounts with openConnect: put a snap in the board where each slot will
 |---|---|---|---|
 | [charging_ledge_6x2.3mf](<Generated/final/charging_ledge_6x2.3mf>) | Open charging ledge: 168 × 56 mm, 12 mm front lip, no side walls (cables come in from the sides) | Pixel 7a landscape / MiFi 150 × 74 + Nano 104 × 52 | **2** |
 | [cable_hook.3mf](<Generated/final/cable_hook.3mf>) | Small J-hook beside each ledge, parks the USB-C cable end | 20 wide, 14 reach | **2** (+1 spare) |
+| `usbc_clip_WxD.3mf`: [10x5](<Generated/final/usbc_clip_10x5.3mf>), [16x5](<Generated/final/usbc_clip_16x5.3mf>), [22x5](<Generated/final/usbc_clip_22x5.3mf>), [16x8](<Generated/final/usbc_clip_16x8.3mf>), [28x5](<Generated/final/usbc_clip_28x5.3mf>), [36x5](<Generated/final/usbc_clip_36x5.3mf>), [44x5](<Generated/final/usbc_clip_44x5.3mf>), [28x8](<Generated/final/usbc_clip_28x8.3mf>), [36x12](<Generated/final/usbc_clip_36x12.3mf>), [16x5_vertical](<Generated/final/usbc_clip_16x5_vertical.3mf>) | Test sizes of a cable clip (mitufy gadget clip, rectangular, closed ring). Cables run through the ring and their ends hang loose off the side. Push cables in where the ring's two ends meet at the front. 5 mm depth should stop a USB-C plug from pulling through. `_vertical` = the same ring turned 90° when screwed in. **Not a snap**: screws into an [expanding_snap.3mf](<Generated/final/expanding_snap.3mf>) | inner W × D mm | 1 of each to test |
+| [expanding_snap.3mf](<Generated/final/expanding_snap.3mf>) | mitufy self-expanding threaded snap (Standard, directional) for the gadget clips | | 1 per clip |
 | [pen_cup_2x4.3mf](<Generated/final/pen_cup_2x4.3mf>) | Art pens / pencils: 56 × 56 × 112 mm, tilted 15°. **Vase mode**, 0.6 mm line | | 3 |
 | [marker_cup_3x3.3mf](<Generated/final/marker_cup_3x3.3mf>) | Markers / brushes: 84 × 56 × 84 mm, tilted 15°. **Vase mode** | | 1 |
 | [battery_hotspot_holder.3mf](<Generated/final/battery_hotspot_holder.3mf>) | Open-top holder: Anker Nano battery (105 × 53 × 25, port on its left face, near the top) at the left, MiFi X PRO (150 × 74 × 18.9) at the right, both standing on end. Ports clear the 45 mm rim | 131 × 28 × 45 inside | 1 |
@@ -153,6 +155,7 @@ Links open the file (STL/3MF in the slicer via `open`).
 - [ ] Print [anker_charger_clamshell_Left.3mf](<Generated/final/anker_charger_clamshell_Left.3mf>) + [anker_charger_clamshell_Right.3mf](<Generated/final/anker_charger_clamshell_Right.3mf>) (1 pair)
 - [ ] Print 2 × [charging_ledge_6x2.3mf](<Generated/final/charging_ledge_6x2.3mf>)
 - [ ] Print 3 × [cable_hook.3mf](<Generated/final/cable_hook.3mf>) (2 + 1 spare)
+- [ ] Cable clip test: print 1 of each `usbc_clip_*` + 1-2 × [expanding_snap.3mf](<Generated/final/expanding_snap.3mf>) (enough to try the clips one at a time). Keep the size that works, delete the others from [parts.toml](<parts.toml>) and the [Taskfile.yml](<Taskfile.yml>)
 - [ ] Print 9 × [underware_I_6u_2cutouts.3mf](<Underware openGrid/underware_I_6u_2cutouts.3mf>)
 - [ ] Mount everything, then run the cables (charger → channel → hooks; hub → channel right end → monitor)
 
@@ -173,5 +176,6 @@ Links open the file (STL/3MF in the slicer via `open`).
 ## Open questions / check after the first prints
 - [x] MiFi: its USB-C is on a long side, so it stands on its short end with the display sideways. That's fine (the display doesn't matter).
 - [ ] The cable hook's 14 mm reach is sized for 1-2 USB-C cables. If it's too small, increase `hook_length` under `[parts.cable_hook]` in [parts.toml](<parts.toml>) and run `task`.
+- [ ] Cable clips: which size works, which orientation (Horizontal or `_vertical`), and do they replace the cable hooks?
 - [x] Anker charger: the ports are on the 77 mm face. The clamshell is now sized to it (77 wide, ports up or down).
 - [ ] Seam braces: does the 2×2 hold on the back, and are the 5 corner braces enough, or add the mid-edge ones? (og-8pi)
