@@ -188,8 +188,15 @@ group = "hanger"
 scad = "cubicle_hanger.scad"
 desc = "Cubicle hanger, full part on its side"
 params = { view = "print" }
-# Slicer settings (og-k4k): strong walls and infill for a frequently handled part. The speeds and
-# fan are optional key-by-key: delete one and it returns to the preset's value in the slicer.
+# Slicer settings (og-k4k), on top of the project's "0.28mm Standard" preset; print in PETG.
+# - wall_loops 5, infill 40%: PROJECT-PLAN's hanger spec. The hanger carries the board's weight
+#   all the time (snap heads in reversed slots) and is handled each time the board goes on/off.
+# - layer_height 0.2: the 0.28 preset is a fast draft; 0.2 gives the slot and U, which must fit
+#   the panel and snaps, finer detail.
+# - outer/inner_wall_speed 100 (preset 200), fan_max_speed 50% (preset 90%, a filament setting:
+#   Filament > Cooling): slower walls and less cooling help PETG layers bond, for a part loaded
+#   across its layers.
+# The speeds and fan are optional key-by-key: delete one and it returns to the preset's value.
 print = { wall_loops = 5, sparse_infill_density = "40%", layer_height = 0.2, outer_wall_speed = 100, inner_wall_speed = 100, fan_max_speed = 50 }
 
 # ======================= Tile connectors (Connector/) =======================
