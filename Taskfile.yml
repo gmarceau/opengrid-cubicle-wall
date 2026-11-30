@@ -3,6 +3,8 @@
 #   task --list               show the groups and the individual parts
 #   task cable_hook           rebuild one part (task cable_hook -- -f to force it)
 #   task previews             re-render every preview PNG
+#   task print-settings       apply the print tables of parts.toml to the 3MFs (task print-settings -- [PART...])
+#   task show-settings        read print settings back: task show-settings -- PROJECT.3mf [KEY...]
 #   task scrub                cut local source paths in 3MFs down to file names (before committing)
 #   task check                run the build tool's tests and type checks
 # The parts, their OpenSCAD sources and parameters are in parts.toml. The work is done by the
@@ -49,6 +51,14 @@ tasks:
   previews:
     desc: Re-render every preview PNG from the current STLs
     cmds: ['{{.OG}} previews']
+
+  print-settings:
+    desc: 'Apply the print tables of parts.toml to the parts'' 3MFs without rebuilding (optional PART names: task print-settings -- PART)'
+    cmds: ['{{.OG}} print-settings {{.CLI_ARGS}}']
+
+  show-settings:
+    desc: 'Read print settings back from a slicer project 3MF: task show-settings -- PROJECT.3mf (KEYs to show)'
+    cmds: ['{{.OG}} show-settings {{.CLI_ARGS}}']
 
   list:
     desc: List the parts from parts.toml

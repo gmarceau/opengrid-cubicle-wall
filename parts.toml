@@ -4,12 +4,16 @@
 # [groups.X] gives the defaults of a group of parts:
 #   scad_dir  folder of the .scad files       libs     extra source globs (included libraries)
 #   out       output path without extension   copy     optional second copy (path without extension)
-#   preview   preview PNG (default: out + ".png")
+#   preview   preview PNG (default: out + ".png")   print  default slicer print settings (below)
 #   {name} is replaced by the part name.
 # [parts.X]: group, scad (file in scad_dir), desc, params (OpenSCAD -D overrides; strings are
-# quoted for OpenSCAD automatically), optional `extends` = another part to copy everything from.
+# quoted for OpenSCAD automatically), optional `extends` = another part to copy everything from,
+# optional `print` = slicer print settings (Creality/Orca key names, e.g. wall_loops; strings,
+# numbers, booleans or lists of those; the group's and the part's tables merge, part wins).
 #
-# A part is rebuilt when its .scad, a library, its params, or an output file changes or goes missing.
+# A part is rebuilt when its .scad, a library, its params, its print settings, or an output file
+# changes or goes missing. The print settings are applied to its slicer-project 3MFs (a plain 3MF
+# warns: save it once from Creality Print to make it a slicer project first).
 
 # ======================= Accessories (Generated/) =======================
 # mitufy's openConnect generators (copied into mitufy-generators/, CC-BY-SA 4.0).
@@ -184,6 +188,9 @@ group = "hanger"
 scad = "cubicle_hanger.scad"
 desc = "Cubicle hanger, full part on its side"
 params = { view = "print" }
+# Slicer settings (og-k4k): strong walls and infill for a frequently handled part. The speeds and
+# fan are optional key-by-key: delete one and it returns to the preset's value in the slicer.
+print = { wall_loops = 5, sparse_infill_density = "40%", layer_height = 0.2, outer_wall_speed = 100, inner_wall_speed = 100, fan_max_speed = 50 }
 
 # ======================= Tile connectors (Connector/) =======================
 # If the test fit is too tight, set scale_pct = 99.5 in connector_plate.scad and run `task connectors`.

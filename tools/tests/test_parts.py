@@ -58,6 +58,66 @@ def test_extends_merges_params(mini: LocalPath) -> None:
     assert big.out == mini / "out" / "cube_big"
 
 
+# ---------------------------------------------------------------- print tables
+
+
+def test_print_tables_merge_group_extends_and_part(tmp: LocalPath) -> None:
+    (tmp / "parts.toml").write(
+        """\
+        [groups.things]
+        out = "out/{name}"
+        print = { wall_loops = 2, layer_height = 0.28 }
+
+        [parts.a]
+        group = "things"
+        scad = "x.scad"
+        print = { wall_loops = 3, sparse_infill_density = "40%" }
+
+        [parts.b]
+        group = "things"
+        scad = "x.scad"
+
+        [parts.c]
+        extends = "a"
+        group = "things"
+        scad = "x.scad"
+        """,
+        encoding="utf-8",
+    )
+    parts = load_parts(tmp)
+    assert parts["a"].print == {"wall_loops": 3, "layer_height": 0.28, "sparse_infill_density": "40%"}
+    assert parts["c"].print == parts["a"].print  # inherited through extends
+    assert parts["b"].print == {"wall_loops": 2, "layer_height": 0.28}  # the group's defaults
+
+
+def test_print_settings_bad_value_is_an_error(tmp: LocalPath) -> None:
+    (tmp / "parts.toml").write(
+        """\
+        [groups.things]
+        out = "out/{name}"
+
+        [parts.a]
+        group = "things"
+        scad = "x.scad"
+        print = { when = 2026-01-01 }
+        """,
+        encoding="utf-8",
+    )
+    with pytest.raises(PartsError, match="bad print setting 'when'"):
+        load_parts(tmp)
+
+
+def test_mini_parts_print_table(mini: LocalPath) -> None:
+    parts = load_parts(mini)
+    assert parts["cube"].print == {}
+    assert parts["cube_settings"].print == {
+        "wall_loops": 3,
+        "sparse_infill_density": "40%",
+        "fan_max_speed": [25],
+    }
+    assert parts["cube_big"].print == {}
+
+
 def test_extends_cycle_is_an_error(mini: LocalPath) -> None:
     (mini / "parts.toml").write(
         '[groups.g]\nout = "{name}"\n[parts.a]\nextends = "b"\n[parts.b]\nextends = "a"\n', encoding="utf-8"
@@ -94,6 +154,17 @@ def test_clamshell_halves_differ_only_by_side() -> None:
     left, right = parts["anker_charger_clamshell_Left"], parts["anker_charger_clamshell_Right"]
     assert left.params | {"generate_holder_part": "Right"} == right.params
     assert left.scad == right.scad
+
+
+def test_hanger_has_the_print_settings_of_og_k4k() -> None:
+    assert load_parts(REAL_ROOT)["cubicle_hanger_print"].print == {
+        "wall_loops": 5,
+        "sparse_infill_density": "40%",
+        "layer_height": 0.2,
+        "outer_wall_speed": 100,
+        "inner_wall_speed": 100,
+        "fan_max_speed": 50,
+    }
 
 
 def _taskfile() -> dict[str, Any]:

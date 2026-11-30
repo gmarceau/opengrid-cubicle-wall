@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import sys
 
-from lib3mf_slicer_settings import ThreeMFError, private_paths, read_mesh, scrub_paths, swap_mesh
+from lib3mf_slicer_settings import ThreeMFError, private_paths, read_mesh, read_print_settings, scrub_paths, swap_mesh
 from plumbum import cli, local
 from plumbum.commands.processes import ProcessExecutionError
 
-from .build import build, render_preview
+from .build import build, print_settings_done, render_preview, stored_text
 from .parts import PartsError, find_root, load_parts
 
 SKIPPED_DIRS = {".git", ".task", ".venv", "external", "node_modules"}
@@ -88,6 +88,47 @@ class SwapMesh(cli.Application):
         print(f"{project}: replaced the mesh of {report.objects} object(s), now {size} mm; settings kept")
         if report.dropped_paint:
             print("warning: per-triangle painting (supports/seams/colors) was dropped", file=sys.stderr)
+        return 0
+
+
+@Og.subcommand("print-settings")
+class PrintSettings(cli.Application):
+    """Applies the `print` tables of parts.toml to the parts' 3MFs, without rebuilding."""
+
+    def main(self, *names: str) -> int:
+        try:
+            parts = load_parts(find_root())
+            for name in names:
+                if name not in parts:
+                    raise PartsError(f"unknown part {name!r} (see `og list`)")
+            for name in names or list(parts):
+                part = parts[name]
+                if not part.print:
+                    _say(name, ["no print table in parts.toml"])
+                    continue
+                _say(name, [print_settings_done(part, path) for path in part.threemf_outputs()])
+        except (PartsError, ThreeMFError, OSError, ValueError) as error:  # zipfile.BadZipFile: ValueError
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        return 0
+
+
+@Og.subcommand("show-settings")
+class ShowSettings(cli.Application):
+    """Reads print settings back from slicer project PROJECT.3mf (KEYs to show; all when none)."""
+
+    def main(self, project: str, *keys: str) -> int:
+        try:
+            settings = read_print_settings(local.path(project))
+        except (ThreeMFError, OSError, ValueError) as error:  # zipfile.BadZipFile: ValueError
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        for key in keys:
+            if key not in settings:
+                print(f"error: {project}: no setting {key!r} in the project", file=sys.stderr)
+                return 1
+        for key in keys or sorted(settings):
+            print(f"{key} = {stored_text(settings[key])}")
         return 0
 
 

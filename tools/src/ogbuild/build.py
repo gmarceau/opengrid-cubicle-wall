@@ -6,7 +6,12 @@ import hashlib
 import json
 from enum import Enum
 
-from lib3mf_slicer_settings import put_3mf
+from lib3mf_slicer_settings import (
+    Stored,
+    apply_print_settings,
+    is_slicer_project,
+    put_3mf,
+)
 from plumbum import local
 from plumbum.path.local import LocalPath
 
@@ -27,7 +32,8 @@ class State(Enum):
 
 
 def fingerprint(part: Part) -> str:
-    """Hash of everything a part's mesh depends on: its .scad, libraries, parameters, outputs."""
+    """Hash of everything a part's mesh and print settings depend on: its .scad, libraries,
+    parameters, print settings, outputs."""
     h = hashlib.sha256()
 
     def add(data: bytes | str) -> None:
@@ -40,6 +46,7 @@ def fingerprint(part: Part) -> str:
         add(part.rel(path))
         add(read_bytes(path))
     add(json.dumps(part.params, sort_keys=True))
+    add(json.dumps(part.print, sort_keys=True))
     add(json.dumps([part.rel(part.out), None if part.copy is None else part.rel(part.copy)]))
     return h.hexdigest()
 
@@ -70,27 +77,69 @@ def export_meshes(part: Part) -> list[str]:
     local[OPENSCAD][
         "--backend=manifold", "-q", "-o", part.stl, "-o", new_3mf, *part.defines(), part.scad
     ].run_fg()
-    done = [f"wrote {part.rel(part.stl)}", install_3mf(part, new_3mf, part.threemf)]
+    done = [f"wrote {part.rel(part.stl)}", *install_3mf(part, new_3mf, part.threemf)]
     if part.copy is not None and part.copy_stl is not None and part.copy_threemf is not None:
         part.copy.dirname.mkdir()
         part.stl.copy(part.copy_stl, override=True)
         done += [
             f"wrote {part.rel(part.copy_stl)}",
-            install_3mf(part, new_3mf, part.copy_threemf),
+            *install_3mf(part, new_3mf, part.copy_threemf),
         ]
     new_3mf.delete()
     return done
 
 
-def install_3mf(part: Part, new_3mf: LocalPath, dst: LocalPath) -> str:
+def install_3mf(part: Part, new_3mf: LocalPath, dst: LocalPath) -> list[str]:
     """Puts the freshly generated 3MF at dst, worded for the done list: a fresh copy is simply
-    written; a slicer project keeps its settings (its mesh swapped in place)."""
+    written; a slicer project keeps its settings (its mesh swapped in place) and gets the part's
+    print settings applied."""
     report = put_3mf(new_3mf, dst)
     rel = part.rel(dst)
     if report is None:
-        return f"wrote {rel}"
+        done = [f"wrote {rel}"]
+        if part.print:
+            done.append(_plain_3mf_warning(part, dst))
+        return done
     note = " (per-triangle painting was dropped)" if report.dropped_paint else ""
-    return f"updated the mesh inside slicer project {rel}, settings kept{note}"
+    done = [f"updated the mesh inside slicer project {rel}, settings kept{note}"]
+    if part.print:
+        done.append(print_settings_done(part, dst))
+    return done
+
+
+def stored_text(value: Stored) -> str:
+    """One stored slicer setting for humans: '0.2'; a per-extruder list as '200 / 200'."""
+    return value if isinstance(value, str) else " / ".join(value)
+
+
+def print_settings_done(part: Part, dst: LocalPath) -> str:
+    """Applies the part's print table (from parts.toml) to ONE of its 3MF outputs, worded for the
+    done list of build or print-settings."""
+    rel = part.rel(dst)
+    if not dst.exists():
+        return f"{rel}: no 3MF yet, run `og build {part.name}` first"
+    if not is_slicer_project(dst):
+        return _plain_3mf_warning(part, dst)
+    report = apply_print_settings(dst, part.print)
+    if not report.changes:
+        return f"print settings of {rel}: already applied"
+    changed = ", ".join(
+        f"{key} {stored_text(old)} -> {stored_text(new)}" for key, (old, new) in report.changed.items()
+    )
+    unclassified = report.unclassified
+    extra = "" if not unclassified else (
+        f"; unclassified keys were set but not marked changed from the preset: {', '.join(unclassified)}"
+    )
+    return f"applied print settings to {rel}: {changed}{extra}"
+
+
+def _plain_3mf_warning(part: Part, dst: LocalPath) -> str:
+    rel = part.rel(dst)
+    return (
+        f"warning: {rel}: is a plain 3MF, not a slicer project, so the print settings were not"
+        f" applied; open it in the slicer and save it once, then run `og print-settings"
+        f" {part.name}`"
+    )
 
 
 def render_preview(root: LocalPath, stl: LocalPath, png: LocalPath) -> str:

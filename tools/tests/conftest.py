@@ -32,6 +32,11 @@ scad = "box.scad"
 desc = "a box"
 params = { size = 4, label = "a \\"quoted\\" name", solid = true }
 
+[parts.cube_settings]
+extends = "cube"
+desc = "a box with slicer print settings"
+print = { wall_loops = 3, sparse_infill_density = "40%", fan_max_speed = [25] }
+
 [parts.cube_big]
 extends = "cube"
 desc = "a bigger box"

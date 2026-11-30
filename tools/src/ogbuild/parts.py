@@ -1,11 +1,12 @@
-"""Loads parts.toml: the list of generated parts, their OpenSCAD sources and parameters."""
+"""Loads parts.toml: the list of generated parts, their OpenSCAD sources, parameters and print
+settings."""
 
 from __future__ import annotations
 
 import json
 import tomllib
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, TypeGuard
 
 import pydash as py_
 from plumbum import local
@@ -14,6 +15,16 @@ from plumbum.path.local import LocalPath
 PARTS_FILE = "parts.toml"
 
 Param = str | bool | int | float
+PrintValue = Param | list[Param]
+"""One slicer print setting as written in parts.toml: a string, number or boolean, or a list of
+those (one per extruder/filament)."""
+
+
+def is_print_value(value: object) -> TypeGuard[PrintValue]:
+    """TOML values a print setting may take (a nested table or date would be a typo)."""
+    if isinstance(value, (str, bool, int, float)):
+        return True
+    return isinstance(value, list) and all(isinstance(item, (str, bool, int, float)) for item in value)
 
 
 class PartsError(Exception):
@@ -62,6 +73,9 @@ class Part:
     copy: LocalPath | None  # without extension
     preview: LocalPath
     params: dict[str, Param]
+    print: dict[str, PrintValue]
+    """Slicer (Creality/Orca) print settings, keys verbatim from project_settings.config, applied
+    to the part's slicer-project 3MFs."""
 
     @property
     def stl(self) -> LocalPath:
@@ -89,6 +103,9 @@ class Part:
             files.update(self.root // pattern)
         return sorted(files, key=str)
 
+    def threemf_outputs(self) -> list[LocalPath]:
+        return [p for p in [self.threemf, self.copy_threemf] if p is not None]
+
     def rel(self, path: LocalPath) -> str:
         return str(path.relative_to(self.root))
 
@@ -114,6 +131,19 @@ def _resolve_raw(name: str, raw_parts: dict[str, Any], seen: tuple[str, ...] = (
 
 def _template(text: str, name: str) -> str:
     return text.replace("{name}", name)
+
+
+def _print_settings(name: str, group: dict[str, Any], raw: dict[str, Any]) -> dict[str, PrintValue]:
+    """Merges the group's and the part's `print` tables (the part wins) and checks the values: each
+    must be a string, number, boolean or list of those (the slicer's name -> value)."""
+    merged: dict[str, Any] = py_.merge({}, group.get("print", {}), raw.get("print", {}))
+    for key, value in merged.items():
+        if not is_print_value(value):
+            raise PartsError(
+                f"part {name!r}: bad print setting {key!r}: expected a string, number, boolean or"
+                f" list of those, got {value!r}"
+            )
+    return merged
 
 
 def load_parts(root: LocalPath) -> dict[str, Part]:
@@ -144,6 +174,7 @@ def load_parts(root: LocalPath) -> dict[str, Part]:
             copy=None if copy is None else root / _template(copy, name),
             preview=with_ext(out, ".png") if preview is None else root / _template(preview, name),
             params=dict(raw.get("params", {})),
+            print=_print_settings(name, group, raw),
         )
     return parts
 
