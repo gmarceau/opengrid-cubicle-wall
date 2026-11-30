@@ -91,10 +91,24 @@ wheels = [
 [[package]]
 name = "lib3mf-slicer-settings"
 version = "0.1.0"
-source = { git = "https://github.com/gmarceau/lib3mf-slicer-settings?branch=main#0d9c0d47f61ec194f0f8a00ec2caa7e08d4f8dbe" }
+source = { editable = "../../../lib3mf-slicer-settings" }
 dependencies = [
     { name = "plumbum" },
     { name = "pydash" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "plumbum", specifier = ">=2.0" },
+    { name = "pydash", specifier = ">=8" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=1.13" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "pyyaml", specifier = ">=6" },
+    { name = "types-pyyaml", specifier = ">=6" },
 ]
 
 [[package]]
@@ -284,7 +298,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "lib3mf-slicer-settings", git = "https://github.com/gmarceau/lib3mf-slicer-settings?branch=main" },
+    { name = "lib3mf-slicer-settings", editable = "../../../lib3mf-slicer-settings" },
     { name = "plumbum", specifier = ">=1.9" },
     { name = "pydash", specifier = ">=8" },
 ]

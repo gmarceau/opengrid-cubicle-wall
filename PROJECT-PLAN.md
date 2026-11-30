@@ -12,7 +12,7 @@
   - `task previews`: re-renders every preview PNG (~10 s).
   - `task check`: runs the build tool's tests (pytest) and type checks (mypy).
 - Every part, its .scad and its parameters are listed in [parts.toml](<parts.toml>). Edit the parameters there.
-- The work is done by `og`, a small Python tool in [tools/](<tools/>) (uv, plumbum, pydash). The Taskfile only calls it. The 3MF editing (mesh swap, path scrub) is the library [lib3mf-slicer-settings](https://github.com/gmarceau/lib3mf-slicer-settings). Its venv is `tools/.venv` (created by uv on first use).
+- The work is done by `og`, a small Python tool in [tools/](<tools/>) (uv, plumbum, pydash). The Taskfile only calls it. The 3MF editing (mesh swap, path scrub) is the library [lib3mf-slicer-settings](https://github.com/gmarceau/lib3mf-slicer-settings), linked as an editable local checkout (`../../../lib3mf-slicer-settings` from `tools/`, i.e. a sibling of `3d-printing/`), so its edits apply here without a push. Its venv is `tools/.venv` (created by uv on first use).
   - A part rebuilds when its .scad (or an included library), its parameters, or one of its output files changes. Checksums are in `.task/og/`.
   - **3MFs saved from the slicer keep their settings.** If a .3mf has print settings (e.g. saved by Creality Print), the rebuild only replaces the mesh inside it. It keeps the settings, the plate placement and the thumbnails. The part stays centered where it was and on the bed. If the project holds several different objects, the rebuild stops with an error instead.
   - To do the same by hand with any STL: `task swap-mesh -- NEW.stl PROJECT.3mf`.

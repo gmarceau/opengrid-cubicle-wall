@@ -10,7 +10,9 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-lib3mf-slicer-settings = { git = "https://github.com/gmarceau/lib3mf-slicer-settings", branch = "main" }
+# Local development link: the library is developed alongside this project, in a sibling checkout
+# (~/code/lib3mf-slicer-settings), and its edits take effect here without a push or a re-lock.
+lib3mf-slicer-settings = { path = "../../../lib3mf-slicer-settings", editable = true }
 
 [project.scripts]
 og = "ogbuild.cli:main"
