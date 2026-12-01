@@ -58,7 +58,7 @@ tasks:
 
   connectors:
     desc: Connector plate -> Connector/
-    deps: [connector_plate_70]
+    deps: [connector_plate_70, connector_scale_test]
 
   previews:
     desc: Re-render every preview PNG from the current STLs
@@ -189,3 +189,6 @@ tasks:
   connector_plate_70:
     <<: *part
     desc: Plate of 70 openGrid connectors
+  connector_scale_test:
+    <<: *part
+    desc: 'Connector fit test: 4 each at 99.5-97 %, labelled rows'

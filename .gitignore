@@ -12,6 +12,9 @@
 /Cubicle Hanger/cubicle_hanger_fit_test.*
 /Cubicle Hanger/cubicle_hanger_print.*
 /Connector/connector_plate_70.*
+/Connector/connector_scale_test.*
+!/Connector/connector_scale_test.scad
+!/Connector/connector_scale_test.3mf
 # ...except 3MFs saved by the slicer: they hold print settings that `task` can't recreate
 # (`task` only swaps the mesh inside them). Add new ones here, or `git add -f` them.
 !/Cubicle Hanger/cubicle_hanger_print.3mf

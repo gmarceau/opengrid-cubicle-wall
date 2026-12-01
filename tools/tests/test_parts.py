@@ -142,7 +142,7 @@ def test_preview_defaults_next_to_output(mini: LocalPath) -> None:
 
 def test_real_parts_sources_exist() -> None:
     parts = load_parts(REAL_ROOT)
-    assert len(parts) == 29
+    assert len(parts) == 30
     for part in parts.values():
         assert part.scad.exists(), part.name
         for pattern in part.libs:

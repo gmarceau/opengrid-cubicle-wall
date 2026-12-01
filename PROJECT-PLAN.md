@@ -108,7 +108,8 @@ These are Underware for openGrid "monokini" clip-on channels. The SCADs come fro
     - [opengrid-adhesive-wall-mount-double.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-double.3mf>): 1×2, kept as a spare option.
   - Where: one at each of the 5 points where 4 tiles meet on the row seam (cols 9/10, 18/19, 27/28, 36/37, 45/46), plus one in the middle of each bottom tile's top edge if the test shows it's needed.
 - [connector-insert-tool.3mf](<Connector/connector-insert-tool.3mf>): print 1 as is.
-- If the test fit is too tight: set `scale_pct = 99.5` in [connector_plate.scad](<Connector/connector_plate.scad>), then run `task connectors`.
+- [connector_scale_test.3mf](<Connector/connector_scale_test.3mf>): the 100 % connectors were too large. This plate has one labelled row per size (99.5-97 %). Put the size that fits into `scale_pct` in [connector_plate.scad](<Connector/connector_plate.scad>), then run `task connectors`.
+- Both plates use [opengrid-connector-single.stl](<Connector/opengrid-connector-single.stl>), which is one connector cut out of `opengrid-connector.3mf`. That file is a Creality plate of 51 connectors.
 
 ### ⚠️ Things already in this folder that won't work for this project
 - **[spray-bottle-holder-for-opengrid-model_files/](<spray-bottle-holder-for-opengrid-model_files/>)** is for trigger spray bottles. Replaced by [ror_lens_cleaner_holder.3mf](<Generated/final/ror_lens_cleaner_holder.3mf>).
@@ -127,28 +128,32 @@ Links open the file (STL/3MF in the slicer via `open`).
 
 ### 1. Hanger fit test
 - [x] 12 × openGrid Full 9×9 tiles (already printed)
-- [ ] Print 1 × [cubicle_hanger_fit_test.3mf](<Cubicle Hanger/cubicle_hanger_fit_test.3mf>)
-- [ ] Test on the cubicle panel top. If loose or tight, change `panel_thickness`/`panel_clearance` in [cubicle_hanger.scad](<Cubicle Hanger/cubicle_hanger.scad>), then run `task hanger` (rebuilds the fit test and the print).
+- [x] Print 1 × [cubicle_hanger_fit_test.3mf](<Cubicle Hanger/cubicle_hanger_fit_test.3mf>)
+- [x] Test on the cubicle panel top. If loose or tight, change `panel_thickness`/`panel_clearance` in [cubicle_hanger.scad](<Cubicle Hanger/cubicle_hanger.scad>), then run `task hanger` (rebuilds the fit test and the print).
 
 ### 2. Connectors
 - [ ] Print 1 × [connector-insert-tool.3mf](<Connector/connector-insert-tool.3mf>)
-- [ ] Print 1 × [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (70 connectors)
-- [ ] Test-fit by joining 2 tiles. If too tight, set `scale_pct = 99.5` in [connector_plate.scad](<Connector/connector_plate.scad>) and run `task connectors`.
+- [x] First connectors (100 %): too large
+- [ ] Print 1 × [connector_scale_test.3mf](<Connector/connector_scale_test.3mf>): 4 connectors each at 99.5 / 99 / 98.5 / 98 / 97.5 / 97 %, one row per size with a labelled tab. Test one row at a time straight off the bed (the connectors aren't marked).
+- [ ] Set `scale_pct` in [connector_plate.scad](<Connector/connector_plate.scad>) to the size that fits, run `task connectors`
+- [ ] Print 1 × [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (70 connectors) and test-fit by joining 2 tiles
 - [ ] Print the 2nd [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (total 140; 128 needed)
-- [ ] Seam braces: print 1 × [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>). On 2 tiles joined top-to-bottom, put it across the seam on the back, then hang ~5 kg from the bottom tile overnight (og-8pi). If it holds, print the rest (5 for the tile corners, + up to 6 mid-edge).
+- [x] Seam brace test: print 1 × [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>). On 2 tiles joined top-to-bottom, put it across the seam on the back, then hang ~5 kg from the bottom tile overnight (og-8pi).
+- [ ] If it holds, print 4 more × [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>) (5 total, one per 4-tile corner), + up to 6 for the mid-edges if the test says so.
 
 ### 3. Hangers
 - [ ] Print 16 × [openconnect_snap_symmetric_standard.3mf](<openconnect-opengrids-own-connector-system-model_files/Snaps for openGrid Standard STL/openconnect_snap_symmetric_standard.3mf>)
-- [ ] Print 1 × [cubicle_hanger_print.3mf](<Cubicle Hanger/cubicle_hanger_print.3mf>)
-- [ ] Test the hanger on 2 joined tiles on the panel. Insert its snaps **rotated 180°** (pointed end down).
-- [ ] Print the other 3 × [cubicle_hanger_print.3mf](<Cubicle Hanger/cubicle_hanger_print.3mf>)
+- [x] Print 2 × [cubicle_hanger_print.3mf](<Cubicle Hanger/cubicle_hanger_print.3mf>)
+- [x] Test the hanger on 2 joined tiles on the panel. Insert its snaps **rotated 180°** (pointed end down).
+- [ ] Print the other 2 × [cubicle_hanger_print.3mf](<Cubicle Hanger/cubicle_hanger_print.3mf>)
 
 ### 4. Board
 - [ ] Assemble the 6×2 board flat (128 connectors)
+- [ ] Put the 5 × [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>) seam braces on the back, one at each 4-tile corner on the row seam (cols 9/10, 18/19, 27/28, 36/37, 45/46), before hanging the board
 - [ ] Put in the 16 hanger snaps, attach the 4 hangers, then hang the board
 
 ### 5. Accessory snaps
-- [ ] Print [openconnect_directional_standard_snap_folded.3mf](<openconnect-opengrids-own-connector-system-model_files/Snaps for openGrid Standard STL/openconnect_directional_standard_snap_folded.3mf>): at least one per top-row slot of each accessory (roughly 40-60). Print in batches as needed.
+- [ ] Print [openconnect_directional_standard_snap_folded.3mf](<openconnect-opengrids-own-connector-system-model_files/Snaps for openGrid Standard STL/openconnect_directional_standard_snap_folded.3mf>): at least one per top-row slot of each accessory: **81** for the top rows, **125** to fill every slot (counted from the generators, at the quantities in this plan; the cable clips use their own expanding snaps). Print in batches as needed.
 
 ### 6. Charging + cables
 - [ ] Print 1 × [battery_hotspot_holder.3mf](<Generated/final/battery_hotspot_holder.3mf>)

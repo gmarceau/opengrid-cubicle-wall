@@ -297,10 +297,10 @@ params = { view = "print" }
 print = { wall_loops = 5, sparse_infill_density = "40%", layer_height = 0.2, outer_wall_speed = 100, inner_wall_speed = 100, fan_max_speed = 50 }
 
 # ======================= Tile connectors (Connector/) =======================
-# If the test fit is too tight, set scale_pct = 99.5 in connector_plate.scad and run `task connectors`.
+# Pick the size with connector_scale_test, set scale_pct in connector_plate.scad, run `task connectors`.
 [groups.connectors]
 scad_dir = "Connector"
-libs = ["Connector/opengrid-connector.3mf"]
+libs = ["Connector/opengrid-connector-single.stl"]
 out = "Connector/{name}"
 
 [parts.connector_plate_70]
@@ -308,3 +308,12 @@ group = "connectors"
 scad = "connector_plate.scad"
 desc = "Plate of 70 openGrid connectors"
 params = { count = 70 }
+
+[parts.connector_scale_test]
+group = "connectors"
+scad = "connector_scale_test.scad"
+desc = "Connector fit test: 4 each at 99.5-97 %, labelled rows"
+# The first print came off the bed: every speed at half the project's "0.08mm Standard @Creality K2"
+# preset (first layer 60/105, walls 200/300, infill 300/250, top 200, gap 250). Small parts, slow is fine.
+# No brim (the project had auto_brim): it doesn't come off these small pieces cleanly.
+print = { brim_type = "no_brim", initial_layer_speed = 30, initial_layer_infill_speed = 52, outer_wall_speed = 100, inner_wall_speed = 150, sparse_infill_speed = 150, internal_solid_infill_speed = 125, top_surface_speed = 100, gap_infill_speed = 125 }
