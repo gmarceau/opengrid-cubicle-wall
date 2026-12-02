@@ -308,6 +308,10 @@ group = "connectors"
 scad = "connector_plate.scad"
 desc = "Plate of 70 openGrid connectors"
 params = { count = 70 }
+# Same speeds as the scale test: half of the project's "0.08mm Standard @Creality K2" preset,
+# no brim. The 3MF (copied from the scale test project, then mesh-swapped by `task`) is a slicer
+# project, so every rebuild keeps the settings and these keys stay applied.
+print = { brim_type = "no_brim", initial_layer_speed = 30, initial_layer_infill_speed = 52, outer_wall_speed = 100, inner_wall_speed = 150, sparse_infill_speed = 150, internal_solid_infill_speed = 125, top_surface_speed = 100, gap_infill_speed = 125 }
 
 [parts.connector_scale_test]
 group = "connectors"

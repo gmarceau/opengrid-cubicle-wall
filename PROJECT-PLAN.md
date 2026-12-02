@@ -119,7 +119,8 @@ These are Underware for openGrid "monokini" clip-on channels. The SCADs come fro
 ## Print settings (PETG)
 - Holders / clamshell: as generated (upright), 3 walls, 15–20 % infill.
 - Pen/marker cups: **spiral vase mode**, 0.6 mm line width (0.4 nozzle OK), as generated.
-- Underware channels, connectors: as generated, 2-3 walls.
+- Underware channels: as generated, 2-3 walls.
+- Connectors: 2-3 walls, at **half speed** — the scale test's first print came off the bed at full speed. The 50 % speeds, no brim, are in [parts.toml](<parts.toml>) (og applies them to the 3MF) and baked into [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>); don't re-slice it at the default preset.
 - Hooks, cradles, shelves: the generators lay them **on their side**. Keep that orientation. 4 walls, 25 % infill. The monitor cradles and owl shelf could use 5 walls.
 - Hangers: 5 walls, 40 %+ infill.
 
@@ -134,8 +135,8 @@ Links open the file (STL/3MF in the slicer via `open`).
 ### 2. Connectors
 - [ ] Print 1 × [connector-insert-tool.3mf](<Connector/connector-insert-tool.3mf>)
 - [x] First connectors (100 %): too large
-- [ ] Print 1 × [connector_scale_test.3mf](<Connector/connector_scale_test.3mf>): 4 connectors each at 99.5 / 99 / 98.5 / 98 / 97.5 / 97 %, one row per size with a labelled tab. Test one row at a time straight off the bed (the connectors aren't marked).
-- [ ] Set `scale_pct` in [connector_plate.scad](<Connector/connector_plate.scad>) to the size that fits, run `task connectors`
+- [x] Print 1 × [connector_scale_test.3mf](<Connector/connector_scale_test.3mf>): 4 connectors each at 99.5 / 99 / 98.5 / 98 / 97.5 / 97 %, one row per size with a labelled tab. Test one row at a time straight off the bed (the connectors aren't marked). → Result: **97 % fits.**
+- [x] Set `scale_pct` in [connector_plate.scad](<Connector/connector_plate.scad>) to the size that fits, run `task connectors` (done, 97 %)
 - [ ] Print 1 × [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (70 connectors) and test-fit by joining 2 tiles
 - [ ] Print the 2nd [connector_plate_70.3mf](<Connector/connector_plate_70.3mf>) (total 140; 128 needed)
 - [x] Seam brace test: print 1 × [opengrid-adhesive-wall-mount-quad.3mf](<Connector/Dark Dickens double snap/opengrid-adhesive-wall-mount-quad.3mf>). On 2 tiles joined top-to-bottom, put it across the seam on the back, then hang ~5 kg from the bottom tile overnight (og-8pi).

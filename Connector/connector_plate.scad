@@ -6,7 +6,7 @@ count = 70;
 cols = 10;
 pitch_x = 9;    // connector footprint ~5 x 9.9 mm (measured), gaps >= 2 mm
 pitch_y = 14;
-scale_pct = 100;
+scale_pct = 97;
 
 module connector() {
     // centre the part on its footprint, sitting on z=0 (as in the source file)
