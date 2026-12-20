@@ -85,7 +85,7 @@ class SwapMesh(cli.Application):
             print(f"error: {error}", file=sys.stderr)
             return 1
         size = " x ".join(f"{v:.2f}" for v in report.new_size)
-        print(f"{project}: replaced the mesh of {report.objects} object(s), now {size} mm; settings kept")
+        print(f"{project}: replaced the mesh of {report.copies} copy(ies), now {size} mm; settings kept")
         if report.dropped_paint:
             print("warning: per-triangle painting (supports/seams/colors) was dropped", file=sys.stderr)
         return 0
@@ -154,7 +154,7 @@ class Scrub(cli.Application):
             if changed:
                 print(f"{shown}: replaced {changed} source path(s) by file names")
             for found in remaining:
-                print(f"warning: {shown}: still has a local path in {found}", file=sys.stderr)
+                print(f"warning: {shown}: still has a local path in {found.entry}: {found.path}", file=sys.stderr)
             left += len(remaining)
         return 1 if left else 0
 

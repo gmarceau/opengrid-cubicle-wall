@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(not (REAL_ROOT / ".git").exists(), reason="not a
 def test_committed_3mfs_have_no_local_paths() -> None:
     listed = local["git"]["-C", REAL_ROOT, "ls-files", "-z", "--", "*.3mf"]()
     problems = [
-        f"{name}: {found}"
+        f"{name}: {found.entry}: {found.path}"
         for name in listed.split("\0")
         if name and (REAL_ROOT / name).exists()
         for found in private_paths(REAL_ROOT / name)

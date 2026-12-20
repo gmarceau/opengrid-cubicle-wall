@@ -7,6 +7,7 @@ import json
 from enum import Enum
 
 from lib3mf_slicer_settings import (
+    Copied,
     Stored,
     apply_print_settings,
     is_slicer_project,
@@ -93,14 +94,14 @@ def install_3mf(part: Part, new_3mf: LocalPath, dst: LocalPath) -> list[str]:
     """Puts the freshly generated 3MF at dst, worded for the done list: a fresh copy is simply
     written; a slicer project keeps its settings (its mesh swapped in place) and gets the part's
     print settings applied."""
-    report = put_3mf(new_3mf, dst)
+    put = put_3mf(new_3mf, dst)
     rel = part.rel(dst)
-    if report is None:
+    if isinstance(put, Copied):
         done = [f"wrote {rel}"]
         if part.print:
             done.append(_plain_3mf_warning(part, dst))
         return done
-    note = " (per-triangle painting was dropped)" if report.dropped_paint else ""
+    note = " (per-triangle painting was dropped)" if put.report.dropped_paint else ""
     done = [f"updated the mesh inside slicer project {rel}, settings kept{note}"]
     if part.print:
         done.append(print_settings_done(part, dst))
